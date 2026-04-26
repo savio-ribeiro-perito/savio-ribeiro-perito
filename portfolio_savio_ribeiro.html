@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sávio Ribeiro — Perito Contábil</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue-dk:  #0C447C;
+  --blue-md:  #185FA5;
+  --blue-lt:  #378ADD;
+  --blue-pale:#e8f1fb;
+  --gold:     #b8860b;
+  --gold-lt:  #f9f3e3;
+  --text:     #1a1917;
+  --text2:    #4a4844;
+  --text3:    #8a8880;
+  --border:   #dddbd2;
+  --bg:       #f8f7f3;
+  --white:    #ffffff;
+  --serif:    'Playfair Display', Georgia, serif;
+  --sans:     'IBM Plex Sans', sans-serif;
+  --mono:     'IBM Plex Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  background: rgba(12,68,124,0.97);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+  height: 58px;
+  display: flex; align-items: center;
+  padding: 0 2.5rem;
+  justify-content: space-between;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 12px;
+}
+.nav-bars {
+  display: flex; align-items: center; gap: 3px; height: 24px;
+}
+.nav-bars span {
+  display: block; width: 4px; border-radius: 2px; background: white;
+}
+.nav-bars span:nth-child(1){ height: 24px; }
+.nav-bars span:nth-child(2){ height: 17px; opacity:.72; }
+.nav-bars span:nth-child(3){ height: 11px; opacity:.46; }
+.nav-sr {
+  width: 26px; height: 26px; border-radius: 5px;
+  background: #185FA5;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 10px; font-weight: 500; color: white;
+  margin-left: 3px;
+}
+.nav-name {
+  font-family: var(--sans); font-size: 14px; font-weight: 500;
+  color: white; letter-spacing: 0.03em;
+}
+.nav-links {
+  display: flex; gap: 28px; list-style: none;
+}
+.nav-links a {
+  font-size: 12px; color: rgba(255,255,255,0.65);
+  text-decoration: none; letter-spacing: 0.08em;
+  text-transform: uppercase; font-family: var(--mono);
+  transition: color .2s;
+}
+.nav-links a:hover { color: white; }
+
+/* ── HERO ── */
+.hero {
+  background: var(--blue-dk);
+  padding: 110px 2.5rem 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255,255,255,0.015) 0px,
+    rgba(255,255,255,0.015) 1px,
+    transparent 1px,
+    transparent 80px
+  );
+}
+.hero-inner {
+  max-width: 900px; margin: 0 auto;
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center;
+}
+.hero-eyebrow {
+  font-family: var(--mono); font-size: 11px;
+  color: rgba(255,255,255,0.5); letter-spacing: 0.15em;
+  text-transform: uppercase; margin-bottom: 16px;
+}
+.hero-name {
+  font-family: var(--serif); font-size: clamp(36px, 5vw, 54px);
+  font-weight: 500; color: white; line-height: 1.1;
+  margin-bottom: 12px; letter-spacing: -0.01em;
+}
+.hero-title {
+  font-size: 16px; font-weight: 300;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 28px; letter-spacing: 0.02em;
+}
+.hero-tags {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px;
+}
+.hero-tag {
+  font-family: var(--mono); font-size: 11px;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.7);
+  padding: 4px 12px; border-radius: 20px;
+  letter-spacing: 0.05em;
+}
+.hero-contacts {
+  display: flex; flex-wrap: wrap; gap: 16px;
+}
+.hero-contact {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px; color: rgba(255,255,255,0.6);
+  font-family: var(--mono);
+}
+.hero-contact svg { opacity: .6; }
+
+.hero-badge {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  padding: 24px 28px;
+  text-align: center;
+  min-width: 160px;
+}
+.hero-badge-num {
+  font-family: var(--serif); font-size: 40px;
+  color: white; font-weight: 400; line-height: 1;
+  margin-bottom: 4px;
+}
+.hero-badge-lbl {
+  font-family: var(--mono); font-size: 10px;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  line-height: 1.5;
+}
+
+/* ── SECTIONS ── */
+.section { padding: 72px 2.5rem; }
+.section.alt { background: var(--white); }
+.section-inner { max-width: 900px; margin: 0 auto; }
+
+.section-label {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--blue-md); letter-spacing: 0.15em;
+  text-transform: uppercase; margin-bottom: 8px;
+}
+.section-title {
+  font-family: var(--serif); font-size: 30px;
+  font-weight: 500; color: var(--text);
+  margin-bottom: 40px; line-height: 1.2;
+}
+.divider {
+  width: 40px; height: 3px;
+  background: var(--blue-md); margin: 12px 0 36px;
+  border-radius: 2px;
+}
+
+/* ── SOBRE ── */
+.sobre-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem;
+}
+.sobre-text {
+  font-size: 15px; color: var(--text2); line-height: 1.85;
+}
+.sobre-text p + p { margin-top: 1em; }
+.diferenciais { display: flex; flex-direction: column; gap: 12px; }
+.dif-item {
+  background: var(--blue-pale);
+  border-left: 3px solid var(--blue-md);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 16px;
+}
+.dif-title { font-size: 13px; font-weight: 500; color: var(--blue-dk); margin-bottom: 2px; }
+.dif-desc  { font-size: 12px; color: var(--text3); line-height: 1.5; }
+
+/* ── HABILITAÇÕES ── */
+.hab-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+}
+.hab-card {
+  background: var(--white);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color .2s, transform .2s;
+}
+.hab-card:hover { border-color: var(--blue-md); transform: translateY(-2px); }
+.hab-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--blue-md);
+}
+.hab-tribunal {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--blue-md); letter-spacing: 0.08em;
+  text-transform: uppercase; margin-bottom: 6px;
+}
+.hab-desc {
+  font-size: 13px; color: var(--text2); line-height: 1.5;
+}
+.hab-badge {
+  display: inline-block; margin-top: 10px;
+  font-family: var(--mono); font-size: 10px;
+  background: var(--blue-pale); color: var(--blue-dk);
+  padding: 3px 10px; border-radius: 20px; letter-spacing: 0.05em;
+}
+
+/* ── EXPERIÊNCIA ── */
+.timeline { position: relative; padding-left: 28px; }
+.timeline::before {
+  content: ''; position: absolute;
+  left: 7px; top: 8px; bottom: 0; width: 1px;
+  background: var(--border);
+}
+.tl-item { position: relative; margin-bottom: 36px; }
+.tl-dot {
+  position: absolute; left: -28px; top: 6px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--white); border: 2px solid var(--blue-md);
+  z-index: 1;
+}
+.tl-dot.filled { background: var(--blue-md); }
+.tl-period {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--text3); letter-spacing: 0.05em; margin-bottom: 4px;
+}
+.tl-role {
+  font-size: 16px; font-weight: 500; color: var(--text);
+  margin-bottom: 2px;
+}
+.tl-org { font-size: 13px; color: var(--blue-md); margin-bottom: 10px; }
+.tl-items { list-style: none; padding: 0; }
+.tl-items li {
+  font-size: 13px; color: var(--text2);
+  padding: 3px 0 3px 14px; position: relative; line-height: 1.55;
+}
+.tl-items li::before {
+  content: ''; position: absolute; left: 0; top: 10px;
+  width: 5px; height: 1px; background: var(--blue-lt);
+}
+
+/* ── FORMAÇÃO ── */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-card {
+  background: var(--bg);
+  border: 0.5px solid var(--border);
+  border-radius: 12px; padding: 20px 22px;
+  transition: border-color .2s;
+}
+.form-card:hover { border-color: var(--blue-md); }
+.form-card.destaque {
+  background: var(--blue-pale);
+  border-color: var(--blue-lt);
+}
+.form-degree {
+  font-size: 14px; font-weight: 500;
+  color: var(--text); margin-bottom: 4px;
+}
+.form-inst {
+  font-size: 12px; color: var(--blue-md);
+  font-family: var(--mono); margin-bottom: 6px;
+}
+.form-info {
+  font-size: 12px; color: var(--text3); line-height: 1.5;
+}
+.form-status {
+  display: inline-block; margin-top: 8px;
+  font-family: var(--mono); font-size: 10px;
+  padding: 2px 9px; border-radius: 20px;
+}
+.form-status.andamento { background: var(--gold-lt); color: var(--gold); }
+.form-status.concluido { background: #e6f4ed; color: #1a7a4a; }
+
+/* ── ÁREAS ── */
+.areas-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+}
+.area-card {
+  background: var(--white);
+  border: 0.5px solid var(--border);
+  border-radius: 12px; padding: 22px 20px;
+  text-align: center;
+  transition: border-color .2s, transform .2s;
+}
+.area-card:hover { border-color: var(--blue-md); transform: translateY(-2px); }
+.area-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: var(--blue-pale);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 12px; color: var(--blue-dk);
+}
+.area-name {
+  font-size: 13px; font-weight: 500; color: var(--text);
+  margin-bottom: 6px;
+}
+.area-desc {
+  font-size: 12px; color: var(--text3); line-height: 1.5;
+}
+
+/* ── CRC FAIXA ── */
+.crc-bar {
+  background: var(--blue-dk); padding: 32px 2.5rem;
+  text-align: center;
+}
+.crc-bar-inner {
+  max-width: 900px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: center;
+  gap: 3rem; flex-wrap: wrap;
+}
+.crc-item { text-align: center; }
+.crc-val {
+  font-family: var(--serif); font-size: 22px;
+  color: white; font-weight: 400;
+}
+.crc-lbl {
+  font-family: var(--mono); font-size: 10px;
+  color: rgba(255,255,255,0.45);
+  text-transform: uppercase; letter-spacing: 0.1em;
+  margin-top: 2px;
+}
+.crc-sep {
+  width: 1px; height: 40px;
+  background: rgba(255,255,255,0.15);
+}
+
+/* ── CONTATO ── */
+.contato-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+}
+.contato-info { }
+.contato-info p {
+  font-size: 14px; color: var(--text2); margin-bottom: 1.5rem;
+}
+.contato-items { display: flex; flex-direction: column; gap: 12px; }
+.contato-item {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 14px; color: var(--text2);
+}
+.contato-item-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: var(--blue-pale);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; color: var(--blue-dk);
+}
+.contato-card {
+  background: var(--blue-dk); border-radius: 16px;
+  padding: 32px; display: flex; flex-direction: column;
+  justify-content: center; gap: 16px;
+}
+.contato-card-title {
+  font-family: var(--serif); font-size: 22px;
+  color: white; margin-bottom: 4px;
+}
+.contato-card-sub {
+  font-size: 13px; color: rgba(255,255,255,0.55);
+  font-family: var(--mono);
+}
+.btn-email {
+  display: inline-block; margin-top: 8px;
+  background: var(--blue-lt); color: white;
+  text-decoration: none; padding: 10px 22px;
+  border-radius: 8px; font-size: 13px; font-weight: 500;
+  font-family: var(--sans); letter-spacing: 0.02em;
+  transition: background .2s;
+}
+.btn-email:hover { background: #185FA5; }
+
+/* ── FOOTER ── */
+footer {
+  background: #09335e;
+  padding: 28px 2.5rem;
+  text-align: center;
+}
+footer p {
+  font-family: var(--mono); font-size: 11px;
+  color: rgba(255,255,255,0.35); letter-spacing: 0.05em;
+  line-height: 1.8;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-badge { display: none; }
+  .sobre-grid, .hab-grid, .form-grid,
+  .areas-grid, .contato-grid { grid-template-columns: 1fr; }
+  .areas-grid { grid-template-columns: 1fr 1fr; }
+  .crc-sep { display: none; }
+  nav .nav-links { display: none; }
+}
+
+/* ── ANIMATE ON SCROLL ── */
+.fade-up {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity .5s ease, transform .5s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <div class="nav-bars"><span></span><span></span><span></span></div>
+    <div class="nav-sr">SR</div>
+    <span class="nav-name">Sávio Ribeiro · Perito Contábil</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Perfil</a></li>
+    <li><a href="#habilitacoes">Habilitações</a></li>
+    <li><a href="#experiencia">Experiência</a></li>
+    <li><a href="#formacao">Formação</a></li>
+    <li><a href="#areas">Áreas</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">CRC/CE 015140/O-2 · Credenciado SIPER/TJCE</div>
+      <h1 class="hero-name">Sávio Giulianno<br>Moraes Ribeiro</h1>
+      <p class="hero-title">Perito Contábil Judicial &amp; Extrajudicial · Auditor Fiscal · Contador</p>
+      <div class="hero-tags">
+        <span class="hero-tag">Perícia Cível</span>
+        <span class="hero-tag">Perícia Trabalhista</span>
+        <span class="hero-tag">Perícia Fiscal</span>
+        <span class="hero-tag">Perícia Previdenciária</span>
+        <span class="hero-tag">Assistente Técnico</span>
+        <span class="hero-tag">Cálculos Judiciais</span>
+      </div>
+      <div class="hero-contacts">
+        <span class="hero-contact">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+          (85) 9 9997-2346
+        </span>
+        <span class="hero-contact">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          savio_giulianno@hotmail.com
+        </span>
+        <span class="hero-contact">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Viçosa do Ceará – CE
+        </span>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-num">25+</div>
+      <div class="hero-badge-lbl">anos de<br>experiência</div>
+      <div style="margin: 18px 0; width: 100%; height: 1px; background: rgba(255,255,255,0.1)"></div>
+      <div class="hero-badge-num">4</div>
+      <div class="hero-badge-lbl">tribunais<br>habilitado</div>
+    </div>
+  </div>
+</section>
+
+<!-- CRC BAR -->
+<div class="crc-bar">
+  <div class="crc-bar-inner">
+    <div class="crc-item"><div class="crc-val">CRC/CE 015140/O-2</div><div class="crc-lbl">Registro profissional</div></div>
+    <div class="crc-sep"></div>
+    <div class="crc-item"><div class="crc-val">UFC · 2000</div><div class="crc-lbl">Bacharel Ciências Contábeis</div></div>
+    <div class="crc-sep"></div>
+    <div class="crc-item"><div class="crc-val">TJCE · SIPER</div><div class="crc-lbl">Credenciado perito</div></div>
+    <div class="crc-sep"></div>
+    <div class="crc-item"><div class="crc-val">TRT 7ª Região</div><div class="crc-lbl">Habilitado perito trabalhista</div></div>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section class="section alt" id="sobre">
+  <div class="section-inner">
+    <div class="section-label">Perfil profissional</div>
+    <h2 class="section-title">Uma trajetória construída<br>sobre rigor técnico</h2>
+    <div class="divider"></div>
+    <div class="sobre-grid fade-up">
+      <div class="sobre-text">
+        <p>Contador formado pela Universidade Federal do Ceará com mais de 25 anos de experiência em contabilidade pública, auditoria fiscal e análise de documentos complexos.</p>
+        <p>Atuou como Tenente Contador no Exército Brasileiro e na Força Aérea Brasileira, acumulando vivência em execução orçamentária, controle patrimonial e prestação de contas em ambiente de alta complexidade e rigor normativo.</p>
+        <p>Hoje atua como Perito Contábil credenciado no TJCE e habilitado em quatro tribunais, elaborando laudos e pareceres técnicos alinhados às normas contábeis, jurídicas e processuais vigentes. Cursa Direito e MBA em Perícia Judicial — formação que amplifica a capacidade de análise técnico-jurídica dos processos.</p>
+      </div>
+      <div class="diferenciais">
+        <div class="dif-item">
+          <div class="dif-title">Formação militar</div>
+          <div class="dif-desc">Tenente Contador no Exército e na Aeronáutica — disciplina, rigor e conformidade normativa como base de atuação.</div>
+        </div>
+        <div class="dif-item">
+          <div class="dif-title">Dupla habilitação</div>
+          <div class="dif-desc">Bacharel em Contabilidade e graduando em Direito — capacidade de interpretar laudos na linguagem de ambas as áreas.</div>
+        </div>
+        <div class="dif-item">
+          <div class="dif-title">Auditoria fiscal aplicada</div>
+          <div class="dif-desc">Experiência em reconstrução de escrituração, fluxos financeiros e avaliação de passivos — base técnica para laudos robustos.</div>
+        </div>
+        <div class="dif-item">
+          <div class="dif-title">Presença regional</div>
+          <div class="dif-desc">Baseado em Viçosa do Ceará, com habilitações no CE e PE — disponibilidade para comarcas do interior e região.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HABILITAÇÕES -->
+<section class="section" id="habilitacoes">
+  <div class="section-inner">
+    <div class="section-label">Vínculos e credenciamentos</div>
+    <h2 class="section-title">Habilitações em Tribunais</h2>
+    <div class="divider"></div>
+    <div class="hab-grid fade-up">
+      <div class="hab-card">
+        <div class="hab-tribunal">TJCE · Tribunal de Justiça do Ceará</div>
+        <div class="hab-desc">Perito contábil credenciado e cadastrado no sistema SIPER — nomeações por sorteio eletrônico nos juízos de 1º grau do estado do Ceará.</div>
+        <span class="hab-badge">Credenciado SIPER</span>
+      </div>
+      <div class="hab-card">
+        <div class="hab-tribunal">TRT 7ª Região · Justiça do Trabalho</div>
+        <div class="hab-desc">Perito contábil habilitado para atuação em ações trabalhistas na 7ª Região — perícias de liquidação de sentença, cálculos e apuração de verbas.</div>
+        <span class="hab-badge">Habilitado</span>
+      </div>
+      <div class="hab-card">
+        <div class="hab-tribunal">MPCE · Ministério Público do Ceará</div>
+        <div class="hab-desc">Cadastrado no Ministério Público do Estado do Ceará — Núcleo da Serra da Ibiapaba — para prestação de serviços técnicos periciais.</div>
+        <span class="hab-badge">Cadastrado</span>
+      </div>
+      <div class="hab-card">
+        <div class="hab-tribunal">TRT · Varas do Trabalho / PE</div>
+        <div class="hab-desc">Habilitação reconhecida pela 3ª Vara do Trabalho de Goiana/PE e pela 3ª Vara do Trabalho do Cabo/PE — atuação em Pernambuco.</div>
+        <span class="hab-badge">Habilitado · 2 varas</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIÊNCIA -->
+<section class="section alt" id="experiencia">
+  <div class="section-inner">
+    <div class="section-label">Trajetória profissional</div>
+    <h2 class="section-title">Experiência</h2>
+    <div class="divider"></div>
+    <div class="timeline fade-up">
+      <div class="tl-item">
+        <div class="tl-dot filled"></div>
+        <div class="tl-period">mai/2024 — presente</div>
+        <div class="tl-role">Gestor Administrativo e Tributário</div>
+        <div class="tl-org">Serventia Extrajudicial do Ofício Único de São João da Fronteira – PI</div>
+        <ul class="tl-items">
+          <li>Gestão administrativa e tributária da serventia extrajudicial</li>
+          <li>Auditorias fiscais, exame de documentos e interpretação de legislação</li>
+          <li>Análise de fluxo financeiro, apuração de diferenças e verificação de conformidade</li>
+          <li>Emissão de pareceres técnicos e relatórios de auditoria</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot filled"></div>
+        <div class="tl-period">jun/2022 — dez/2024</div>
+        <div class="tl-role">Diretor Administrativo-Financeiro</div>
+        <div class="tl-org">Consórcio Público de Saúde da Ibiapaba</div>
+        <ul class="tl-items">
+          <li>Coordenação de orçamento, execução financeira, contratos e compras</li>
+          <li>Controle interno, conformidade, auditoria administrativa e prestação de contas</li>
+          <li>Elaboração de relatórios gerenciais e organização de rotinas administrativas</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period">2014 — 2015</div>
+        <div class="tl-role">Tenente Contador</div>
+        <div class="tl-org">Força Aérea Brasileira</div>
+        <ul class="tl-items">
+          <li>Execução orçamentária e financeira em ambiente de alta complexidade</li>
+          <li>Conciliações contábeis, controle patrimonial e prestação de contas</li>
+          <li>Observância rigorosa das normas de contabilidade pública (MCASP, LRF)</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period">2010 — 2013</div>
+        <div class="tl-role">Tenente Contador</div>
+        <div class="tl-org">Exército Brasileiro</div>
+        <ul class="tl-items">
+          <li>Execução orçamentária e controle financeiro em unidade militar</li>
+          <li>Controle patrimonial e conciliações contábeis de alta precisão</li>
+          <li>Prestação de contas conforme normas do TCU e contabilidade pública federal</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period">Períodos diversos</div>
+        <div class="tl-role">Atuação em Órgãos Públicos, Ensino e Empresas</div>
+        <div class="tl-org">Múltiplas instituições</div>
+        <ul class="tl-items">
+          <li>Análise documental e auditoria financeira</li>
+          <li>Reconstrução de escrituração e conciliações de alta complexidade</li>
+          <li>Cálculos previdenciários e financeiros e suporte em regularização contábil</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMAÇÃO -->
+<section class="section" id="formacao">
+  <div class="section-inner">
+    <div class="section-label">Qualificação acadêmica</div>
+    <h2 class="section-title">Formação</h2>
+    <div class="divider"></div>
+    <div class="form-grid fade-up">
+      <div class="form-card destaque">
+        <div class="form-degree">MBA em Perícia Judicial e Extrajudicial</div>
+        <div class="form-inst">Faculdade de São Marcos – FACSM</div>
+        <div class="form-info">Pós-graduação lato sensu · 360h<br>jan/2026 – set/2026<br>Resolução nº 01/2018 MEC/CNE/CES</div>
+        <span class="form-status andamento">Em andamento</span>
+      </div>
+      <div class="form-card destaque">
+        <div class="form-degree">Formação Prática em Perícia Contábil e Financeira</div>
+        <div class="form-inst">Faculdade Brasileira de Contabilidade – FBC</div>
+        <div class="form-info">Especialização · 360h<br>mar/2026 – dez/2027<br>Negócios, Administração e Direito</div>
+        <span class="form-status andamento">Em andamento</span>
+      </div>
+      <div class="form-card">
+        <div class="form-degree">Bacharel em Direito</div>
+        <div class="form-inst">Faculdade Ibiapaba – FACIBI, Tianguá/CE</div>
+        <div class="form-info">Bacharelado em Direito<br>Formação complementar à atuação pericial</div>
+        <span class="form-status andamento">Em andamento</span>
+      </div>
+      <div class="form-card">
+        <div class="form-degree">Bacharel em Ciências Contábeis</div>
+        <div class="form-inst">Universidade Federal do Ceará – UFC</div>
+        <div class="form-info">Bacharelado · Concluído em 2000<br>Base da formação profissional</div>
+        <span class="form-status concluido">Concluído</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÁREAS -->
+<section class="section alt" id="areas">
+  <div class="section-inner">
+    <div class="section-label">Especialidades</div>
+    <h2 class="section-title">Áreas de atuação pericial</h2>
+    <div class="divider"></div>
+    <div class="areas-grid fade-up">
+      <div class="area-card">
+        <div class="area-icon">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="area-name">Perícia Cível</div>
+        <div class="area-desc">Revisão de contratos bancários, superendividamento, apuração de valores e cálculos de atualização monetária.</div>
+      </div>
+      <div class="area-card">
+        <div class="area-icon">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="area-name">Perícia Trabalhista</div>
+        <div class="area-desc">Liquidação de sentença, apuração de verbas rescisórias, horas extras e cálculos previdenciários.</div>
+      </div>
+      <div class="area-card">
+        <div class="area-icon">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="area-name">Perícia Fiscal</div>
+        <div class="area-desc">Auditoria de lançamentos tributários, apuração de diferenças fiscais e análise de conformidade.</div>
+      </div>
+      <div class="area-card">
+        <div class="area-icon">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="area-name">Perícia Previdenciária</div>
+        <div class="area-desc">Cálculos de benefícios, revisão de contribuições e apuração de tempo de serviço e salário de benefício.</div>
+      </div>
+      <div class="area-card">
+        <div class="area-icon">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div class="area-name">Assistência Técnica</div>
+        <div class="area-desc">Pareceres técnicos, impugnação de laudos e assistência a partes em processos com perícia contábil.</div>
+      </div>
+      <div class="area-card">
+        <div class="area-icon">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="area-name">Auditoria e Escrituração</div>
+        <div class="area-desc">Reconstrução de escrituração contábil, auditoria de passivos e análise de fluxos financeiros complexos.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="section" id="contato">
+  <div class="section-inner">
+    <div class="section-label">Entre em contato</div>
+    <h2 class="section-title">Contato</h2>
+    <div class="divider"></div>
+    <div class="contato-grid fade-up">
+      <div class="contato-info">
+        <p>Disponível para nomeações em varas cíveis, trabalhistas e federais, além de contratações como assistente técnico por advogados e partes.</p>
+        <div class="contato-items">
+          <div class="contato-item">
+            <div class="contato-item-icon">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+            </div>
+            <div>
+              <div style="font-size:12px;color:var(--text3);font-family:var(--mono);margin-bottom:2px">Telefone / WhatsApp</div>
+              <div>(85) 9 9997-2346</div>
+            </div>
+          </div>
+          <div class="contato-item">
+            <div class="contato-item-icon">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div style="font-size:12px;color:var(--text3);font-family:var(--mono);margin-bottom:2px">E-mail</div>
+              <div>savio_giulianno@hotmail.com</div>
+            </div>
+          </div>
+          <div class="contato-item">
+            <div class="contato-item-icon">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div style="font-size:12px;color:var(--text3);font-family:var(--mono);margin-bottom:2px">Endereço</div>
+              <div>Rua Fontenele Sobrinho, 1070 – Centro<br>Viçosa do Ceará – CE · CEP 62380-000</div>
+            </div>
+          </div>
+          <div class="contato-item">
+            <div class="contato-item-icon">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
+            <div>
+              <div style="font-size:12px;color:var(--text3);font-family:var(--mono);margin-bottom:2px">Registro profissional</div>
+              <div>CRC/CE 015140/O-2</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contato-card">
+        <div>
+          <div class="contato-card-title">Sávio Ribeiro</div>
+          <div class="contato-card-sub">Perito Contábil Judicial · CRC/CE 015140/O-2</div>
+        </div>
+        <div style="width:100%;height:1px;background:rgba(255,255,255,0.1)"></div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.6);line-height:1.7">
+          Disponível para nomeações em processos cíveis, trabalhistas e federais no Ceará, Piauí e Pernambuco. Atendimento ágil e laudos tecnicamente fundamentados.
+        </div>
+        <a class="btn-email" href="mailto:savio_giulianno@hotmail.com">Enviar e-mail</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>
+    Sávio Giulianno Moraes Ribeiro · Perito Contábil · CRC/CE 015140/O-2<br>
+    Credenciado SIPER/TJCE · Habilitado TRT 7ª Região · MPCE<br>
+    Viçosa do Ceará – CE · (85) 9 9997-2346 · savio_giulianno@hotmail.com
+  </p>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
